@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card-container">
+    <div class="card-header">
+        <h2>Payments & Wallet</h2>
+    </div>
+    <div class="balance-details" style="margin-top: 2rem;">
+        <div class="virtual-card">
+            <div class="card-top">
+                <div class="balance-sec">
+                    <p class="balance-label">Current Balance</p>
+                    <p class="card-balance">${{ user.userprofile.balance|default:"4,929" }}</p>
+                </div>
+                <img src="{% if mastercard_img %}{{ mastercard_img }}{% endif %}" alt="Mastercard" style="width: 40px;">
+            </div>
+            <p class="card-number">**** **** **** {{ user.userprofile.card_number|slice:"-4:"|default:"3456" }}</p>
+        </div>
+
+        <h3>Actions</h3>
+        <form action="{% url 'create-checkout-session' %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn-pay" style="max-width: 300px;">Add Funds via Stripe</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

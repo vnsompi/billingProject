@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pelio Finance{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="{% static 'images/logo.png' %}" alt="Pelio Logo" class="logo-img">
+                <span class="logo-text">PELIO</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="{% url 'dashboard' %}" class="nav-link active">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-wallet"></i> My Wallet
+                </a>
+                <a href="{% url 'payments' %}" class="nav-link">
+                    <i class="fas fa-credit-card"></i> Payment
+                </a>
+                <a href="{% url 'invoices' %}" class="nav-link">
+                    <i class="fas fa-file-invoice"></i> Invoice
+                </a>
+                <a href="{% url 'settings' %}" class="nav-link">
+                    <i class="fas fa-cog"></i> Setting
+                </a>
+                <a href="{% url 'transactions' %}" class="nav-link">
+                    <i class="fas fa-exchange-alt"></i> Transactions
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Payment Admin Dashboard</p>
+                <p class="copyright">© 2010-2023 All rights reserved.</p>
+                <p class="made-by">Made with <i class="fas fa-heart"></i> by Antigravity</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <i class="fas fa-th-large"></i>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search Here...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="header-actions">
+                    <div class="notifications">
+                        <i class="far fa-bell"></i>
+                        <span class="badge">9</span>
+                    </div>
+                    <div class="messages">
+                        <i class="far fa-envelope"></i>
+                        <span class="badge">22</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="{% if user.userprofile.avatar %}{{ user.userprofile.avatar.url }}{% else %}{% static 'images/default-avatar.png' %}{% endif %}"
+                            alt="User Avatar" class="avatar-img">
+                        <div class="user-info">
+                            <span class="user-name">Hi {{ user.username|default:"Shamim" }}</span>
+                            <span class="user-email">{{ user.email|default:"engshamim8@gmail.com" }}</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

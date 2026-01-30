@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card-container" style="text-align: center; padding: 4rem;">
+    <i class="fas fa-times-circle" style="font-size: 5rem; color: #ef4444; margin-bottom: 2rem;"></i>
+    <h1>Payment Cancelled</h1>
+    <p style="margin-bottom: 2rem;">Your transaction was cancelled. No charges were made.</p>
+    <a href="{% url 'dashboard' %}" class="btn-pay"
+        style="display: inline-block; width: auto; padding: 1rem 2rem; text-decoration: none;">Back to Dashboard</a>
+</div>
+{% endblock %}

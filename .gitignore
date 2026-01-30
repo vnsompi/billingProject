@@ -1,0 +1,17 @@
+*.pyc
+__pycache__/
+db.sqlite3
+.env
+staticfiles/
+media/
+.gemini/
+.agent/
+brain/
+venv/
+env/
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.stackdump

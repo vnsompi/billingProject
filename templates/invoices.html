@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card-container">
+    <div class="card-header">
+        <h2>Invoices</h2>
+    </div>
+    <div class="transactions-list">
+        {% for invoice in invoices %}
+        <div class="transaction-item">
+            <div class="category-icon" style="background-color: #3b82f6;">
+                <i class="fas fa-file-invoice"></i>
+            </div>
+            <div class="tx-title">
+                <p class="font-600">{{ invoice.client_name }}</p>
+                <p class="text-muted font-xs">{{ invoice.invoice_number }}</p>
+            </div>
+            <div class="tx-amount">
+                <p class="text-muted font-xs">Amount</p>
+                <p class="amount">${{ invoice.amount }}</p>
+            </div>
+            <div class="tx-time">
+                <p class="time">Due: {{ invoice.due_date }}</p>
+            </div>
+            <div class="status-badge {{ invoice.status|lower }}">
+                {{ invoice.status }}
+            </div>
+        </div>
+        {% empty %}
+        <p>No invoices found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <div class="stat-card green">
+        <div class="stat-icon"><i class="fas fa-file-invoice"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_invoices|default:"32,568" }}</h3>
+            <p>Total Invoices</p>
+        </div>
+    </div>
+    <div class="stat-card blue">
+        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-info">
+            <h3>{{ paid_invoices|default:"8,558" }}</h3>
+            <p>Paid Invoices</p>
+        </div>
+    </div>
+    <div class="stat-card yellow">
+        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+        <div class="stat-info">
+            <h3>{{ unpaid_invoices|default:"2,568" }}</h3>
+            <p>Unpaid Invoices</p>
+        </div>
+    </div>
+    <div class="stat-card red">
+        <div class="stat-icon"><i class="fas fa-paper-plane"></i></div>
+        <div class="stat-info">
+            <h3>{{ total_sent|default:"668" }}</h3>
+            <p>Total Invoices Sent</p>
+        </div>
+    </div>
+</div>
+
+<div class="sections-grid">
+    <section class="left-section">
+        <div class="card-container mb-1-5">
+            <div class="card-header">
+                <h2>Latest Transactions</h2>
+                <div class="pagination">
+                    <span>Showing 1-4 from 80 Data</span>
+                </div>
+            </div>
+            <div class="transactions-list">
+                {% for tx in transactions %}
+                <div class="transaction-item">
+                    <div class="category-icon"
+                        style="background-color: {% cycle '#3b82f6' '#f59e0b' '#10b981' '#ef4444' %};">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="tx-title">
+                        <p class="font-600">{{ tx.title }}</p>
+                        <p class="text-muted font-xs">{{ tx.invoice_number|default:"#KLA-237-333" }}</p>
+                    </div>
+                    <div class="tx-amount">
+                        <p class="text-muted font-xs">Amount</p>
+                        <p class="amount">${{ tx.amount }}</p>
+                    </div>
+                    <div class="tx-time">
+                        <p class="time">{{ tx.timestamp|timesince }} ago</p>
+                    </div>
+                    <div class="tx-actions">
+                        <i class="fas fa-ellipsis-h text-muted"></i>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No transactions yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <aside class="right-section">
+        <div class="card-container mb-1-5">
+            <div class="card-header">
+                <h2>Statistics</h2>
+            </div>
+            <canvas id="statsChart" height="250"></canvas>
+        </div>
+
+        <div class="virtual-card">
+            <div class="card-top">
+                <div class="balance-sec">
+                    <p class="balance-label">Balance</p>
+                    <p class="card-balance">${{ user.userprofile.balance|default:"4,929" }}</p>
+                </div>
+                <img src="{% static 'images/mastercard.png' %}" alt="Mastercard" style="width: 40px;">
+            </div>
+            <p class="card-number">**** **** **** {{ user.userprofile.card_number|slice:"-4:"|default:"3456" }}</p>
+            <div class="card-holder">
+                <div class="h-item">
+                    <p class="info-label">Valid Thru</p>
+                    <p class="info-value">03/23</p>
+                </div>
+                <div class="h-item">
+                    <p class="info-label">Name</p>
+                    <p class="info-value">{{ user.username|upper|default:"JHON DOE" }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div class="card-header">
+                <h2>Balance Details</h2>
+            </div>
+            <div class="balance-details">
+                <div class="detail-row">
+                    <div class="detail-item">
+                        <p class="info-label">Total Balance</p>
+                        <p class="detail-value">$221,478</p>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-item">
+                        <p class="info-label">Last Month</p>
+                        <p class="detail-value" style="color: #10b981;">+$14,849</p>
+                    </div>
+                    <div class="detail-item">
+                        <p class="info-label">Expenses</p>
+                        <p class="detail-value" style="color: #ef4444;">-$14,849</p>
+                    </div>
+                </div>
+                <form action="{% url 'create-checkout-session' %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-pay">Top Up Wallet (Stripe)</button>
+                </form>
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const ctx = document.getElementById('statsChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            datasets: [{
+                label: 'Statistics',
+                data: [12, 19, 3, 5, 2, 3, 9],
+                backgroundColor: [
+                    '#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899'
+                ],
+                borderRadius: 5
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, grid: { display: false } }, x: { grid: { display: false } } }
+        }
+    });
+</script>
+{% endblock %}

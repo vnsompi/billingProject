@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card-container">
+    <div class="card-header">
+        <h2>Transactions</h2>
+    </div>
+    <div class="transactions-list">
+        {% for tx in transactions %}
+        <div class="transaction-item">
+            <div class="category-icon" style="background-color: {% cycle '#3b82f6' '#f59e0b' '#10b981' '#ef4444' %};">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="tx-title">
+                <p class="font-600">{{ tx.title }}</p>
+                <p class="text-muted font-xs">{{ tx.category }}</p>
+            </div>
+            <div class="tx-amount">
+                <p class="text-muted font-xs">Amount</p>
+                <p class="amount"
+                    style="color: {% if tx.transaction_type == 'INCOME' %}#10b981{% else %}#ef4444{% endif %};">
+                    {% if tx.transaction_type == 'INCOME' %}+{% else %}-{% endif %}${{ tx.amount }}
+                </p>
+            </div>
+            <div class="tx-time">
+                <p class="time">{{ tx.timestamp }}</p>
+            </div>
+            <div class="status-badge">
+                {{ tx.status }}
+            </div>
+        </div>
+        {% empty %}
+        <p>No transactions available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
